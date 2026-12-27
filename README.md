@@ -1,5 +1,9 @@
 # dsh-action-ledger
 
+[![npm version](https://img.shields.io/npm/v/dsh-action-ledger?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-action-ledger)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
+[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-action-ledger?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-action-ledger?ref=badge)
+
 简体中文 | [English](README-en.md)
 
 **面向 DeepSeek Harness 的跨会议行动项持久台账与历次对照插件：从会议纪要自动抽取负责人与截止日、跨期 Diff 上周未闭环项、按逾期天数排序催办并一键导出周会进度摘要。**
@@ -33,6 +37,11 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-action-ledger'
 > 把今天的产品周会纪要录进项目台账，和上周的会议记录做一次 Diff 对比，列出所有已逾期或连续延期超过 2 次的行动项，并导出一份可直接发群的周会进度摘要。
 
 卸载请执行 `dsh plugin --profile <name> remove dsh-action-ledger`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -75,7 +84,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-action-ledger'
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
-- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`cordis ^4.0.0`
+- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ
 
