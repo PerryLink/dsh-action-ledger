@@ -9,7 +9,7 @@
 **面向 DeepSeek Harness 的跨会议行动项持久台账与历次对照插件：从会议纪要自动抽取负责人与截止日、跨期 Diff 上周未闭环项、按逾期天数排序催办并一键导出周会进度摘要。**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero native deps
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero native deps
 <!-- /automd:compat -->
 
 > **双轴隐私边界**：轴1 执行隔离：`Plugin Local-Only`（全部会议行动项台账原子存储在本地，零外联）；轴2 端到端数据边界：`Egress: Unknown (Host-Managed)`（逾期清单与进度摘要会进入宿主 LLM 上下文，取决于宿主机模型端点）。
@@ -83,7 +83,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-action-ledger'
 ## 兼容性
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25`
+- **Node.js**：`>=24.9.0 <25 || >=26.13.1`
 - **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ
