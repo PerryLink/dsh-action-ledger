@@ -33,6 +33,7 @@ export function createTools(store: ActionLedgerStore) {
       schema: { type: 'object', additionalProperties: false, properties: { closed_count: { type: 'number', required: true }, open_count: { type: 'number', required: true }, summary: { type: 'string', required: true } } },
       render: (_args, value) => text(value.summary),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const diff = await store.diffPrevious(args.series)
       const summary = `Closed (${diff.closed.length}): ${diff.closed.join('; ') || 'none'}\nOpen (${diff.stillOpen.length}): ${diff.stillOpen.join('; ') || 'none'}\nReassigned: ${diff.reassigned.join('; ') || 'none'}\nSlipped: ${diff.chronicSlipped.join('; ') || 'none'}`
@@ -48,6 +49,7 @@ export function createTools(store: ActionLedgerStore) {
       schema: { type: 'object', additionalProperties: false, properties: { count: { type: 'number', required: true }, overdue: { type: 'array', items: { type: 'string' }, required: true } } },
       render: (_args, value) => text(value.count === 0 ? 'No overdue items.' : value.overdue.join('\n')),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const items = await store.listOverdue(args.as_of_date, args.series)
       return { count: items.length, overdue: items.map((i) => `${i.actionId} [${i.series}] ${i.title} — ${i.owner} (due ${i.dueDate}, slipped ${i.slippedCount}x)`) }
@@ -76,6 +78,7 @@ export function createTools(store: ActionLedgerStore) {
       schema: { type: 'object', additionalProperties: false, properties: { markdown: { type: 'string', required: true } } },
       render: (_args, value) => text(value.markdown),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const diff = await store.diffPrevious(args.series)
       const overdue = await store.listOverdue(args.as_of_date, args.series)

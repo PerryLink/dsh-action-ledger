@@ -25,9 +25,9 @@ interface LedgerFile {
 }
 
 async function atomicWrite(targetPath: string, content: string): Promise<void> {
-  await mkdir(path.dirname(targetPath), { recursive: true })
+  await mkdir(path.dirname(targetPath), { recursive: true, mode: 0o700 })
   const tmp = `${targetPath}.${process.pid}.${randomBytes(4).toString('hex')}.tmp`
-  await writeFile(tmp, content, 'utf8')
+  await writeFile(tmp, content, { encoding: 'utf8', mode: 0o600 })
   await rename(tmp, targetPath)
 }
 
