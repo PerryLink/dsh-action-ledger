@@ -1,6 +1,6 @@
 {
   "name": "dsh-action-ledger",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Cross-meeting persistent action-item ledger with owner-alias normalization, series bucketing, and meeting-over-meeting diffing for DeepSeek Harness.",
   "type": "module",
   "main": "./lib/plugin/index.js",
