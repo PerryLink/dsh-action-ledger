@@ -1,95 +1,48 @@
 # dsh-action-ledger
 
-[简体中文](README.md) | English
+[简体中文](README.md) | **English** | [繁體中文](README-zh-TW.md) | [日本語](README-ja.md) | [한국어](README-ko.md) | [हिन्दी](README-hi.md) | [Español](README-es.md) | [Português](README-pt.md) | [Français](README-fr.md) | [Deutsch](README-de.md) | [Русский](README-ru.md)
 
-> Cross-meeting action-item ledger with recurring-meeting diff tracking, overdue escalation, and weekly digest export (`perrylink-action-ledger`).
+Cross-meeting persistent action-item ledger plugin for **DeepSeek Harness (DSH 0.4.x)** (Cordis ID: `perrylink-action-ledger`). Extract action items idempotently from meeting minutes, normalize owner aliases, bucket by meeting series, diff across sessions, surface overdue and chronic slippage risks, and export Markdown progress digests.
 
-<!-- automd:compat -->
-- **DSH Compatibility**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
-- **Data Flow**: Local-only ledger (`~/.dsh/action-ledger`); zero meeting transcripts uploaded
-- **License**: Apache-2.0
-<!-- /automd:compat -->
-
-## Overview
-
-`dsh-action-ledger` stops meeting commitments from vanishing between weekly syncs. It ingests meeting notes into a persistent local ledger, diffs this week's action items against last week's, surfaces chronically slipped deliverables, and exports crisp stakeholder digests.
-
-## Quick Start
-
-Install the plugin in DeepSeek Harness:
+## Installation
 
 ```bash
-dsh plugin add dsh-action-ledger
+dsh plugin --profile <name> add dsh-action-ledger
 ```
 
-Or configure it in `cordis.patch.yml`:
-
-```yaml
-plugins:
-  perrylink-action-ledger:
-    ledgerDir: ~/.dsh/action-ledger
-```
-
-**First prompt to try**:
-
-> Ingest today's Q2 Product Sync minutes, diff open items against last Tuesday's meeting, list every overdue owner, and export a Friday status digest.
-
-## Core Capabilities
-
-- **Structured Minutes Ingestion**: Extracts owners, due dates, priorities, and source meeting metadata (`action_ingest_minutes`).
-- **Cross-Meeting Diff Tracking**: Compares consecutive meetings in a series to show newly added, completed, slipped, and dropped items (`action_diff_previous`).
-- **Overdue & Slippage Radar**: Lists overdue items ranked by age and slip count (`action_list_overdue`).
-- **Status Lifecycle Updates**: Marks items in-progress, blocked, done, or reassigned with audit timestamps (`action_update_status`).
-- **Weekly Digest Export**: Generates ready-to-send Markdown/JSON PMO summaries (`action_export_digest`).
-
-## How It Works
-
-1. Feed raw or structured meeting notes into `action_ingest_minutes`.
-2. Run `action_diff_previous` to verify accountability across recurring syncs.
-3. Update statuses (`action_update_status`), review blockers (`action_list_overdue`), and share summaries (`action_export_digest`).
+- **Compatibility**: DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` default PTC mode), Node.js `^24.22.3 || >=26.13.1`.
+- **Ecosystem Pairing**: Works alongside `dsh-avbrief`, `dsh-dida`, and `dsh-cal` for an end-to-end meeting workflow.
 
 ## Tools
 
-| Tool | Purpose | Side Effects |
+This is a tool-only plugin (no standalone Web UI) registering 5 local tools:
+
+| Tool | Risk Level | Description |
 | --- | --- | --- |
-| `action_ingest_minutes` | Parse meeting notes and persist structured action items to the local ledger | Writes local ledger |
-| `action_diff_previous` | Diff open/closed/slipped items against the previous meeting in the same series | Read-only |
-| `action_list_overdue` | List overdue or repeatedly slipped action items by owner or project | Read-only |
-| `action_update_status` | Update status, due date, owner, or blocker note for a specific action ID | Updates local ledger |
-| `action_export_digest` | Export a formatted Markdown or JSON action-item status digest | Read-only / optional file write |
+| `action_ingest_minutes` | R1 Local Write | Extracts action items, owners (`@Name` / `Owner:`), and due dates from meeting minutes, storing them idempotently by text fingerprint into series buckets. |
+| `action_diff_previous` | R0 Read-Only | Compares the current meeting ledger against the previous session to output added, completed, and persistently open items. |
+| `action_list_overdue` | R0 Read-Only | Lists overdue and upcoming items by days overdue and owner, flagging items with repeated deadline changes as chronic slippage risks. |
+| `action_update_status` | R1 Local Write | Updates item status (`open` / `in_progress` / `blocked` / `done` / `cancelled`), blocker notes, or postponed due dates (auto-tracking deferral counts). |
+| `action_export_digest` | R1 Local Write | Exports a Markdown meeting progress digest grouped by owner or status. |
+
+## Typical Workflow
+
+1. **Post-Meeting Ingestion**: Pass meeting notes to `action_ingest_minutes` to normalize owner aliases and deduplicate action items by text fingerprint.
+2. **Pre-Meeting Review**: Run `action_diff_previous` and `action_list_overdue` before the next sync to highlight carry-over tasks and chronic deadline slippage.
+3. **Status Updates & Digest**: Update progress or blockers via `action_update_status`, then call `action_export_digest` to produce a shareable Markdown summary.
 
 ## Configuration
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `ledgerDir` | `string` | `~/.dsh/action-ledger` | Local directory for storing meeting series and action items |
+No plugin-level configuration keys are required. All 5 tools work out of the box using zero-native-dependency atomic JSON storage (`.tmp -> rename`).
 
-## Security & Privacy Boundaries
+## Security & Privacy
 
-- **Local-Only Governance**: Internal meeting minutes and owner assignments never leave your machine.
-- **Append-Friendly Audit Trail**: Status transitions preserve history so slipped due dates stay visible.
+- **Network Policy**: `Plugin Local-Only` / `Egress: Unknown (Host-Managed)`. The plugin makes no outbound network requests and keeps all ledger data local.
+- **Safety Boundary**: Performs local ledger operations and Markdown generation only—never auto-sends messages, emails, or external notifications.
 
-## Compatibility
+## Documentation & License
 
-Tested against DeepSeek Harness `0.4.0-rc.1`, `@deepseek-ai/cordis` `4.2.x`, and Node.js `24.9+`.
-
-## FAQ
-
-**Can it track multiple independent recurring meetings (e.g., Engineering Weekly vs Exec Sync)?**
-Yes. Each meeting is scoped by a `seriesId` so `action_diff_previous` compares within the right series while `action_list_overdue` can aggregate across all series.
-
-## Ecosystem
-
-Part of the **PerryLink DSH Plugin Ecosystem**. Pairs with `dsh-solo-crm` for client follow-ups and `dsh-yuque-sync` for publishing weekly notes.
-
-## Development & License
-
-```bash
-pnpm install
-pnpm run check
-```
-
-Licensed under the **Apache-2.0** License.
-
-<!-- automd:footer -->
+- Chinese Market Listing: [docs/MARKET-zh.md](docs/MARKET-zh.md)
+- English Market Listing: [docs/MARKET-en.md](docs/MARKET-en.md)
+- Screenshot Storyboard: [docs/SCREENSHOT-STORYBOARD.md](docs/SCREENSHOT-STORYBOARD.md)
+- License: Apache-2.0 (see [LICENSE](LICENSE))

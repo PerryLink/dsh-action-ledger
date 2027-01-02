@@ -1,0 +1,8 @@
+{
+  "name": "dsh-action-ledger",
+  "meta": {
+    "title": "Action Ledger Cross-Meeting Action-Item Ledger",
+    "summary": "Cross-meeting persistent action-item ledger for DeepSeek Harness with owner-alias normalization, series bucketing, meeting-over-meeting diffing, and chronic slippage tracking.",
+    "detail": "dsh-action-ledger provides 5 local-only tools for DeepSeek Harness (DSH 0.4.x)—action_ingest_minutes, action_diff_previous, action_list_overdue, action_update_status, and action_export_digest—to idempotently ingest action items by text fingerprint, diff meetings across a series, flag chronic deadline slippage, and export Markdown digests with zero native dependencies and no automatic outbound messaging. See docs/MARKET-en.md for full details."
+  }
+}

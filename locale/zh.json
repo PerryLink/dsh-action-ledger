@@ -1,0 +1,8 @@
+{
+  "name": "dsh-action-ledger",
+  "meta": {
+    "title": "Action Ledger 跨会议行动项持久化台账",
+    "summary": "面向 DeepSeek Harness 的跨会议行动项台账：自动抽取负责人与截止日、识别别名与系列会议分桶，并支持会间差分、逾期追踪与慢性延期预警。",
+    "detail": "dsh-action-ledger 为 DeepSeek Harness（DSH 0.4.x）提供 5 个纯本地工具（action_ingest_minutes、action_diff_previous、action_list_overdue、action_update_status、action_export_digest），按文本指纹幂等沉淀多场会议的行动项，对比上期会议变化并识别多次顺延风险，零原生依赖且永不自动外发消息。详细市场说明见 docs/MARKET-zh.md。"
+  }
+}
